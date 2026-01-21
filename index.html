@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocoon Clone - Aplikasi Donasi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #f4f1ea;
+            --dark-green: #1a2e26;
+            --accent-green: #4caf50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--dark-green);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section dengan Parallax Effect */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('https://images.unsplash.com/photo-1550616170-244092497d3e?q=80&w=2070') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed; /* Membuat efek scrolling premium */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        /* Card Section (How it works) */
+        .process-card {
+            background: #ebe7de;
+            border: none;
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .process-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Form Donasi Section */
+        .donation-form-container {
+            background-color: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .btn-donate {
+            background-color: var(--accent-green);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 35px;
+            font-weight: 600;
+            border: none;
+        }
+
+        /* Footer Style */
+        footer {
+            background-color: var(--dark-green);
+            color: #d1d1d1;
+            padding: 80px 0;
+            border-radius: 50px 50px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top px-4 py-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">COCOON.DONASI</a>
+            <button class="btn btn-donate ms-auto">Mulai Donasi</button>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title mb-4">Membantu sesama<br>dengan satu klik.</h1>
+            <p class="lead mb-5">Transparan, cepat, dan dilengkapi kwitansi digital.</p>
+            <a href="#donasi" class="btn btn-donate btn-lg">Donasi Sekarang</a>
+        </div>
+    </section>
+
+    <section class="py-5 my-5">
+        <div class="container text-center mb-5">
+            <h2 class="fw-bold mb-4">Bagaimana prosesnya?</h2>
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="process-card">
+                        <h3>1. Pilih Program</h3>
+                        <p>Pilih kategori donasi yang ingin Anda bantu, mulai dari pendidikan hingga kesehatan.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="process-card">
+                        <h3>2. Isi Nominal</h3>
+                        <p>Masukkan jumlah donasi dan pilih metode pembayaran favorit Anda.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="process-card">
+                        <h3>3. Terima Kwitansi</h3>
+                        <p>Dapatkan bukti transaksi digital secara instan ke email Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donasi" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 donation-form-container">
+                    <h2 class="text-center fw-bold mb-4">Form Donasi Cepat</h2>
+                    <form id="donationForm">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control form-control-lg" placeholder="Contoh: Budi Santoso" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nominal Donasi (Rp)</label>
+                            <input type="number" class="form-control form-control-lg" placeholder="Minimal Rp 10.000" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Pesan (Opsional)</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-donate w-100 btn-lg">Kirim Donasi & Cetak Kwitansi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h2 class="fw-bold text-white mb-4">Download Aplikasi Kami</h2>
+            <div class="d-flex justify-content-center gap-3 mb-5">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" height="50" alt="Play Store">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" height="50" alt="App Store">
+            </div>
+            <p>&copy; 2026 Cocoon Donasi Indonesia. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Logika sederhana untuk simulasi Kwitansi Digital
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Kwitansi digital Anda telah dikirim ke email dan transaksi Anda sedang diproses.');
+        });
+    </script>
+</body>
+</html>
